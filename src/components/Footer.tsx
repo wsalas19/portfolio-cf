@@ -43,6 +43,10 @@ function Footer() {
 	// landing. En /blog o /tools un "Español" llevaría a la landing en español, que
 	// no es la página que se está leyendo.
 	const isLanding = pathname === "/" || pathname === "/es";
+	const homePath = locale === "es" ? "/es" : "/";
+	// Mismo criterio que la nav: fuera de la landing los anclas llevan de vuelta
+	// a la sección de la landing (`/#about`), no a un id ausente en esta página.
+	const anchorHref = (path: string) => (isLanding ? path : `${homePath}${path}`);
 
 	const socials = [
 	// El `rel="me"` de abajo declara que los tres perfiles son de la misma persona
@@ -73,7 +77,7 @@ function Footer() {
 						<ul className="mt-4 space-y-2.5">
 							{anchors.map((path) => (
 								<li key={path.name}>
-									<a href={path.path} className={LINK}>
+									<a href={anchorHref(path.path)} className={LINK}>
 										{path.name}
 									</a>
 								</li>

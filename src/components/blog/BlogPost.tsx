@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import "highlight.js/styles/github-dark.css";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ReactMarkdown, { Components } from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
@@ -100,7 +100,7 @@ const components: Partial<Components> = {
 					)}
 				>
 					{children}
-					<ExternalLink className="ml-1 inline h-3.5 w-3.5 align-baseline" aria-hidden />
+					<ArrowUpRight className="ml-1 inline h-3.5 w-3.5 align-baseline" aria-hidden />
 				</a>
 			);
 		}

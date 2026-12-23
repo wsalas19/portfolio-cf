@@ -1,10 +1,13 @@
 "use client";
 import { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Project } from '@/lib/types/globals';
 import type { LandingCopy } from '@/lib/i18n';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+
+// Misma curva que `--ease-smooth` en globals.css; motion la pide como tupla.
+const EASE_SMOOTH: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
 interface ExpandableProjectCardProps {
 	project: Project;
@@ -28,7 +31,7 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 	}
 
 	return (
-		<>
+		<MotionConfig transition={{ duration: 0.4, ease: EASE_SMOOTH }}>
 			{/* Fila, no tarjeta: la referencia pone el trabajo como una lista editorial
 			    (miniatura, título, stack, flecha) en vez de una grilla de cajas. Los
 			    `layoutId` se mantienen, así que el morph hacia el modal sigue igual. */}
@@ -115,17 +118,14 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 						<motion.div
 							layoutId={layoutId}
 							className="relative flex w-full max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-palette-card shadow-2xl"
-							transition={{
-								type: 'spring',
-								stiffness: 300,
-								damping: 30,
-							}}
+							transition={{ duration: 0.45, ease: EASE_SMOOTH }}
 						>
 							{/* Close Button */}
 							<motion.button
 								initial={{ opacity: 0, scale: 0.8 }}
 								animate={{ opacity: 1, scale: 1 }}
 								exit={{ opacity: 0, scale: 0.8 }}
+								transition={{ duration: 0.2, ease: EASE_SMOOTH }}
 								onClick={() => setIsOpen(false)}
 								className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center bg-palette-card/80 hover:bg-palette-pink/20 rounded-full border border-white/10 text-white transition-all backdrop-blur-sm"
 								aria-label={labels.close}
@@ -188,7 +188,7 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
 									exit={{ opacity: 0, y: 10 }}
-									transition={{ delay: 0.15 }}
+									transition={{ delay: 0.15, duration: 0.35, ease: EASE_SMOOTH }}
 									className="space-y-3"
 								>
 									<h4 className="text-sm font-semibold text-palette-lime uppercase tracking-wide">
@@ -216,7 +216,7 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 										initial={{ opacity: 0, y: 20 }}
 										animate={{ opacity: 1, y: 0 }}
 										exit={{ opacity: 0, y: 10 }}
-										transition={{ delay: 0.18 }}
+										transition={{ delay: 0.18, duration: 0.35, ease: EASE_SMOOTH }}
 										className="mt-8"
 									>
 										<h4 className="text-sm font-semibold text-palette-lime uppercase tracking-wide mb-3">
@@ -248,7 +248,7 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
 									exit={{ opacity: 0, y: 10 }}
-									transition={{ delay: 0.2 }}
+									transition={{ delay: 0.2, duration: 0.35, ease: EASE_SMOOTH }}
 									className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-white/10"
 								>
 									{project.liveUrl && (
@@ -277,6 +277,6 @@ export function ExpandableProjectCard({ project, index, labels }: ExpandableProj
 					)}
 				</AnimatePresence>
 			</dialog>
-		</>
+		</MotionConfig>
 	);
 }

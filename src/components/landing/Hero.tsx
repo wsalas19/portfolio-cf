@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail, Video, ArrowRight } from "lucide-react";
+import { Mail, Video, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CALENDAR_URL, CONTACT_EMAIL, imgSize } from "@/lib/constants";
 import { fillTemplate } from "@/lib/pricing";
@@ -107,7 +107,7 @@ function Hero({ copy, profile, projects }: HeroProps) {
 								className="focus-ring inline-flex items-center justify-center gap-2 px-2 py-2 font-semibold text-palette-lime transition-colors hover:text-palette-olive sm:self-center"
 							>
 								{copy.hero.seeTheWork}
-								<ArrowRight className="h-4 w-4" />
+								<ArrowUpRight className="h-4 w-4" />
 							</a>
 						</div>
 

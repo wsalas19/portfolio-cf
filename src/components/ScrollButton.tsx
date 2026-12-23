@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ArrowUp } from "lucide-react";
 import { Button } from "./ui/button";
 import { getChromeCopy, localeFromPathname } from "@/lib/i18n/core";
 
@@ -67,18 +68,21 @@ function ScrollButton() {
 		<Button
 			onClick={scrollToTop}
 			variant={"outline"}
-			// `bottom-24` en móvil: la píldora de nav ocupa la franja inferior y
-			// este botón quedaba debajo de ella, invisible y sin poder tocarlo.
-			// `opacity` en vez de `display` para no sacar el botón del flujo de
-			// foco de golpe; `tabIndex`/`aria-hidden` lo compensan cuando no se ve.
-			className={`fixed right-4 md:right-10 bottom-24 md:bottom-9 glass-strong shadow-2xl z-nav aspect-square rounded-full hover:bg-palette-lime hover:text-gray-900 hover:border-palette-lime font-semibold transition-opacity duration-300 motion-reduce:transition-none ${
+			aria-label={copy.chrome.backToTop}
+			// En móvil es solo el ícono (44×44 de objetivo táctil); el texto vuelve
+			// desde `md`. `bottom-24` en móvil: la píldora de nav ocupa la franja
+			// inferior y este botón quedaba debajo de ella, invisible y sin poder
+			// tocarlo. `opacity` en vez de `display` para no sacar el botón del
+			// flujo de foco de golpe; `tabIndex`/`aria-hidden` lo compensan cuando
+			// no se ve.
+			className={`fixed right-4 md:right-10 bottom-24 md:bottom-9 glass-strong shadow-2xl z-nav h-11 w-11 p-0 md:h-10 md:w-auto md:px-4 md:py-2 rounded-full hover:bg-palette-lime hover:text-gray-900 hover:border-palette-lime font-semibold transition-opacity duration-300 motion-reduce:transition-none ${
 				shown ? "opacity-100" : "pointer-events-none opacity-0"
 			}`}
 			aria-hidden={!shown}
 			tabIndex={shown ? 0 : -1}
 		>
-			{/* <ChevronUp /> */}
-			{copy.chrome.backToTop}
+			<ArrowUp className="h-5 w-5 md:hidden" aria-hidden="true" />
+			<span className="hidden md:inline">{copy.chrome.backToTop}</span>
 		</Button>
 	);
 }

@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+// Una sola curva para todo el movimiento (definida en `globals.css`): la usan
+// las utilidades `transition-*` / `ease-*` y las animaciones de abajo.
+const EASE_SMOOTH = "var(--ease-smooth)";
+
 const config = {
 	content: [
 		"./pages/**/*.{ts,tsx}",
@@ -103,11 +107,19 @@ const config = {
 				},
 			},
 			animation: {
-				"accordion-down": "accordion-down 0.2s ease-out",
-				"accordion-up": "accordion-up 0.2s ease-out",
-				fadeIn: "fadeIn 0.5s ease-in-out",
-				slideIn: "slideIn 0.5s ease-in-out",
-				slideInDelayed: "slideIn 0.5s ease-in-out 0.2s",
+				"accordion-down": `accordion-down 0.2s ${EASE_SMOOTH}`,
+				"accordion-up": `accordion-up 0.2s ${EASE_SMOOTH}`,
+				fadeIn: `fadeIn 0.5s ${EASE_SMOOTH}`,
+				slideIn: `slideIn 0.5s ${EASE_SMOOTH}`,
+				slideInDelayed: `slideIn 0.5s ${EASE_SMOOTH} 0.2s`,
+			},
+			// Los `transition-*` y los `ease-in/out/in-out` pasan de los defaults
+			// de Tailwind a la curva del sitio; `ease-linear` no se toca.
+			transitionTimingFunction: {
+				DEFAULT: EASE_SMOOTH,
+				in: EASE_SMOOTH,
+				out: EASE_SMOOTH,
+				"in-out": EASE_SMOOTH,
 			},
 		},
 	},

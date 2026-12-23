@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BlogPost } from "@/lib/blog/types";
 import { TagBadge } from "./TagBadge";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { Calendar, Clock, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { en } from "@/lib/i18n/en";
 import type { LandingCopy } from "@/lib/i18n/types";
@@ -75,7 +75,7 @@ export function BlogCard({ post, className, labels = en.blogCard }: BlogCardProp
 
         <div className="flex items-center gap-2 text-palette-lime group-hover:text-palette-lime transition-colors">
           <span className="font-medium">{labels.readMore}</span>
-          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          <ArrowUpRight size={16} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
         </div>
 				</div>
       </article>

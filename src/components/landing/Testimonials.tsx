@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { LandingCopy } from "@/lib/i18n";
 import type { Testimonial } from "@/lib/types/globals";
@@ -65,7 +65,7 @@ function Testimonials({
 												className="focus-ring inline-flex items-center gap-1.5 rounded-sm hover:text-palette-lime hover:underline"
 											>
 												{testimonial.name}
-												<ExternalLink
+												<ArrowUpRight
 													className="h-3.5 w-3.5 text-gray-500"
 													aria-hidden="true"
 												/>

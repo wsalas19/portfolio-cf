@@ -14,6 +14,10 @@
 		   lo leía nadie —`tailwind.config.ts` usa hex— y `.dark` nunca se
 		   aplicaba porque el sitio es oscuro fijo. Ver DESIGN.md C1. */
 		--radius: 0.5rem;
+		/* Curva de easing única del sitio (ease-in-out en S): la leen las
+		   utilidades de transición de Tailwind, las animaciones CSS de abajo,
+		   los keyframes del config y tailwindcss-animate. */
+		--ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 }
 
@@ -34,12 +38,22 @@
 	   `backwards` y no `both`: cubre el retardo con el estado inicial, pero al
 	   terminar no deja un `transform` congelado que anularía un hover:scale. */
 	.rise {
-		animation: rise 0.5s ease-out backwards;
+		animation: rise 0.5s var(--ease-smooth) backwards;
 		animation-delay: var(--rise-delay, 0ms);
 	}
 	.pop {
-		animation: pop 0.4s ease-out backwards;
+		animation: pop 0.4s var(--ease-smooth) backwards;
 		animation-delay: var(--rise-delay, 0ms);
+	}
+
+	/* Flotado y sombra de los recortes (SectionArt). Van en el div interior:
+	   el exterior lleva `pop`, que también escribe `animation`. La sombra es
+	   proyectada (drop-shadow) y no en caja, porque el recorte es irregular. */
+	.art-float {
+		animation: art-float 6s var(--ease-smooth) infinite alternate;
+	}
+	.art-shadow {
+		filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.35));
 	}
 
 	/* El ancho de la landing en un solo sitio: antes la cadena
@@ -182,6 +196,14 @@
 	}
 }
 
+/* tailwindcss-animate no declara `animation-timing-function` en `.animate-in` y
+   `.animate-out`, así que los toasts caían al `ease` del navegador. Fuera de
+   `@layer` para ganarle a la utilidad del plugin. */
+.animate-in,
+.animate-out {
+	animation-timing-function: var(--ease-smooth);
+}
+
 /* Los keyframes van fuera de @layer para que no los purgue la capa. */
 @keyframes rise {
 	from {
@@ -205,11 +227,23 @@
 	}
 }
 
+@keyframes art-float {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(-8px);
+	}
+}
+
 /* Sin animación, el elemento queda visible de una: `animation:none` no aplica
    el estado `from`, así que no hay que recuperar la opacidad a mano. */
 @media (prefers-reduced-motion: reduce) {
 	.rise,
 	.pop {
+		animation: none;
+	}
+	.art-float {
 		animation: none;
 	}
 }

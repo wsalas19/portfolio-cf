@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Compass, SearchX } from "lucide-react";
+import { ArrowUpRight, Compass, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 
@@ -102,7 +102,7 @@ export default function NotFound() {
 						className="glow-lime-hover w-full sm:w-auto"
 					>
 						<Link href="/">
-							<ArrowLeft size={16} />
+							<ArrowUpRight size={16} />
 							Back home
 						</Link>
 					</Button>

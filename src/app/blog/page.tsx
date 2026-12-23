@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog/posts";
 import { BlogList } from "@/components/blog/BlogList";
+import SectionArt from "@/components/SectionArt";
 
 export const metadata: Metadata = {
 	title: "Blog | William Salas",
@@ -36,11 +37,14 @@ export default async function BlogPage() {
 	return (
 		<div className="min-h-screen py-12 px-4 md:px-8 lg:px-16">
 			<div className="max-w-7xl mx-auto">
-				<header className="mb-12">
-					<h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Blog</h1>
-					<p className="text-xl text-gray-300">
-						Thoughts, tutorials, and discoveries from my development journey.
-					</p>
+				<header className="mb-12 flex items-center justify-between gap-6 md:gap-10">
+					<div>
+						<h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Blog</h1>
+						<p className="text-xl text-gray-300">
+							Thoughts, tutorials, and discoveries from my development journey.
+						</p>
+					</div>
+					<SectionArt src="/images/art/blog.png" className="w-40 md:w-56 lg:w-72" />
 				</header>
 
 				<BlogList posts={posts} />

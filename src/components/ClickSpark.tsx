@@ -1,5 +1,7 @@
 "use client";
-import React, { useRef, useEffect, useCallback } from "react";
+import React, { useRef, useEffect, useMemo } from "react";
+
+type EasingName = "linear" | "ease-in" | "ease-out" | "ease-in-out";
 
 interface ClickSparkProps {
 	sparkColor?: string;
@@ -7,7 +9,7 @@ interface ClickSparkProps {
 	sparkRadius?: number;
 	sparkCount?: number;
 	duration?: number;
-	easing?: "linear" | "ease-in" | "ease-out" | "ease-in-out";
+	easing?: EasingName;
 	extraScale?: number;
 	children?: React.ReactNode;
 }
@@ -22,13 +24,47 @@ interface Spark {
 // Mobile detection helper
 const isMobile = () => typeof window !== "undefined" && window.innerWidth < 768;
 
+// Equivalentes CSS de cada easing, con el ease-in-out del sitio (mismo
+// `--ease-smooth` que globals.css) como default.
+const EASING_CURVES: Record<EasingName, [number, number, number, number]> = {
+	linear: [0, 0, 1, 1],
+	"ease-in": [0.42, 0, 1, 1],
+	"ease-out": [0, 0, 0.58, 1],
+	"ease-in-out": [0.65, 0, 0.35, 1],
+};
+
+/** cubic-bezier(x1, y1, x2, y2) resuelto con Newton sobre x -> y. */
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+	const cx = 3 * x1;
+	const bx = 3 * (x2 - x1) - cx;
+	const ax = 1 - cx - bx;
+	const cy = 3 * y1;
+	const by = 3 * (y2 - y1) - cy;
+	const ay = 1 - cy - by;
+	const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+	const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+	const sampleDX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+
+	return (x: number) => {
+		let t = x;
+		for (let i = 0; i < 8; i++) {
+			const dx = sampleX(t) - x;
+			if (Math.abs(dx) < 1e-6) break;
+			const slope = sampleDX(t);
+			if (Math.abs(slope) < 1e-6) break;
+			t -= dx / slope;
+		}
+		return sampleY(Math.min(1, Math.max(0, t)));
+	};
+}
+
 const ClickSpark: React.FC<ClickSparkProps> = ({
 	sparkColor = "#fff",
 	sparkSize = 10,
 	sparkRadius = 15,
 	sparkCount = 8,
 	duration = 400,
-	easing = "ease-out",
+	easing = "ease-in-out",
 	extraScale = 1.0,
 	children,
 }) => {
@@ -100,21 +136,10 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
 		return () => observer.disconnect();
 	}, []);
 
-	const easeFunc = useCallback(
-		(t: number) => {
-			switch (easing) {
-				case "linear":
-					return t;
-				case "ease-in":
-					return t * t;
-				case "ease-in-out":
-					return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-				default:
-					return t * (2 - t);
-			}
-		},
-		[easing],
-	);
+	const easeFunc = useMemo(() => {
+		const [x1, y1, x2, y2] = EASING_CURVES[easing];
+		return cubicBezier(x1, y1, x2, y2);
+	}, [easing]);
 
 	useEffect(() => {
 		const canvas = canvasRef.current;

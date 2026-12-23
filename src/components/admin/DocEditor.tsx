@@ -6,7 +6,7 @@ import { BlogPost } from "@/components/blog/BlogPost";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import { ExternalLink, ImagePlus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { ArrowUpRight, ImagePlus, RotateCcw, Save, Trash2 } from "lucide-react";
 
 type Mode = "editor" | "preview" | "split";
 
@@ -224,7 +224,7 @@ export function DocEditor({
 						<Button asChild variant="outline" size="sm" className="gap-1.5 text-xs">
 							<a href={historyUrl} target="_blank" rel="noopener noreferrer">
 								History
-								<ExternalLink className="h-3 w-3" />
+								<ArrowUpRight className="h-3 w-3" />
 							</a>
 						</Button>
 					)}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { getAllPosts } from "@/lib/blog/posts";
@@ -33,7 +33,7 @@ async function BlogSection({ copy }: { copy: LandingCopy }) {
 					className="focus-ring group mt-8 inline-flex items-center gap-2 text-sm font-medium text-palette-lime hover:underline"
 				>
 					{copy.blogSection.allArticles}
-					<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+					<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</Link>
 			</div>
 		</section>

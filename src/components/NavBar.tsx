@@ -44,11 +44,15 @@ function NavBar() {
 	// El layout raíz no recibe `[locale]`, así que la nav —como el footer— saca el
 	// idioma de la ruta en vez de esperar una prop.
 	const copy = getChromeCopy(locale);
-	const systemPaths = getNavPaths(locale);
-
-	const paths = pathname.includes("blog")
-		? systemPaths.filter((p) => p.name === copy.nav.blog)
-		: systemPaths;
+	const paths = getNavPaths(locale);
+	// Fuera de la landing los anclas se vuelven `/#about`… (o `/es#about`), así el
+	// clic lleva a la sección de la landing en vez de buscar el id en la página
+	// actual, donde no existe. La píldora muestra siempre las mismas rutas, así
+	// que su ancho es igual en todo el sitio.
+	const isLanding = pathname === "/" || pathname === "/es";
+	const homePath = locale === "es" ? "/es" : "/";
+	const hrefFor = (path: (typeof paths)[number]) =>
+		path.isRoute || isLanding ? path.path : `${homePath}${path.path}`;
 
 	// El panel tiene su propia barra. La nav del sitio flota abajo al centro y le
 	// tapa la esquina del editor.
@@ -69,11 +73,11 @@ function NavBar() {
 		}
 
 		return (
-				<a
+			<a
 				className={`focus-ring whitespace-nowrap font-medium transition-colors duration-300 ${
 					isActive ? "text-palette-lime" : "hover:text-palette-lime"
 				}`}
-				href={path.path}
+				href={hrefFor(path)}
 			>
 				{path.name}
 			</a>
@@ -97,7 +101,7 @@ function NavBar() {
 		return (
 			<a
 				key={path.name}
-				href={path.path}
+				href={hrefFor(path)}
 				className="focus-ring text-2xl font-semibold text-gray-300 hover:text-palette-lime transition-colors"
 				onClick={() => setIsOpen(false)}
 			>

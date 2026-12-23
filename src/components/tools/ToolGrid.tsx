@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Landmark, Newspaper, ArrowRight, Wrench } from "lucide-react";
+import { Landmark, Newspaper, ArrowUpRight, Wrench } from "lucide-react";
 
 interface Tool {
 	name: string;
@@ -55,9 +55,9 @@ export function ToolGrid() {
 							<div className="flex items-center gap-2 text-palette-lime transition-colors group-hover:text-palette-lime">
 								<Wrench size={15} />
 								<span className="font-medium">Open tool</span>
-								<ArrowRight
+								<ArrowUpRight
 									size={16}
-									className="transition-transform group-hover:translate-x-1"
+									className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
 								/>
 							</div>
 						</div>
